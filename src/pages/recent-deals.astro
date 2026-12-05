@@ -60,6 +60,20 @@ const deals = [
     brokered: false
   }
 ];
+
+// Additional 2026 closings from the Master Deal Board. Deal type not confirmed yet, so city only.
+const moreClosings = [
+  { city: "Fort Worth", when: "February 2026" },
+  { city: "Plano", when: "Early 2026" },
+  { city: "Burleson", when: "Early 2026" },
+  { city: "Dallas", when: "Early 2026" },
+  { city: "Azle", when: "Early 2026" },
+  { city: "Mesquite", when: "Early 2026" },
+  { city: "Garland", when: "Early 2026" },
+  { city: "Rockwall", when: "Early 2026" },
+  { city: "DFW", when: "Early 2026" },
+  { city: "DFW", when: "Early 2026" }
+];
 ---
 
 <Layout title="Recent Deals" description="Recent Whitecap Estates sales across DFW, from remodeled listings to as-is sales, inherited homes and off-market deals.">
@@ -104,6 +118,21 @@ const deals = [
           </div>
         </article>
       ))}
+    </div>
+  </section>
+
+  <section class="more-closings">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Also Closed in 2026</span>
+        <h2>More Recent Closings</h2>
+        <div class="divider"></div>
+      </div>
+      <ul class="closings-list">
+        {moreClosings.map(c => (
+          <li><span class="closing-city">{c.city}, TX</span><span class="closing-when">Closed {c.when}</span></li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -169,6 +198,18 @@ const deals = [
 .deal-review cite { font-size: 0.82rem; font-style: normal; font-weight: 600; color: var(--gray-text); }
 
 .deal-broker { font-size: 0.78rem; color: var(--gray-text); margin: 16px 0 0; }
+
+.more-closings { padding-top: 0; }
+.closings-list {
+  list-style: none; margin: 32px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px;
+}
+.closings-list li {
+  background: var(--off-white); border: 1px solid var(--gray-light); border-left: 3px solid var(--accent);
+  border-radius: var(--border-radius); padding: 14px 16px; display: flex; flex-direction: column; gap: 2px;
+}
+.closing-city { font-weight: 700; color: var(--navy); }
+.closing-when { font-size: 0.82rem; color: var(--gray-mid); }
 
 @media (max-width: 900px) {
   .deals-grid { grid-template-columns: 1fr; }
