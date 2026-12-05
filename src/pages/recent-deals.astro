@@ -1,0 +1,176 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Rule: on-market deals show the full address. Off-market deals show city (and subdivision) only.
+const deals = [
+  {
+    id: "4801-elm-ridge",
+    type: "On the Market",
+    title: "4801 Elm Ridge",
+    location: "Garland, TX",
+    closed: "November 2026",
+    summary: "Full remodel down to the studs, listed and closed.",
+    photos: [
+      { src: "/deals/4801-elm-ridge-front.jpg", alt: "Front of 4801 Elm Ridge in Garland after the remodel" },
+      { src: "/deals/4801-elm-ridge-kitchen.jpg", alt: "Remodeled kitchen at 4801 Elm Ridge" }
+    ],
+    brokered: true
+  },
+  {
+    id: "12640-black-cherry",
+    type: "On the Market",
+    title: "12640 Black Cherry Ln",
+    location: "Euless, TX",
+    closed: "November 2026",
+    summary: "Inherited home, sold in 7 days and above the seller's target.",
+    photos: [
+      { src: "/deals/12640-black-cherry-front.jpg", alt: "Front of 12640 Black Cherry Ln in Euless" },
+      { src: "/deals/12640-black-cherry-backyard.jpg", alt: "Backyard at 12640 Black Cherry Ln" }
+    ],
+    review: { quote: "The experience was fantastic. The sale was almost instant, and handled efficiently.", who: "Dale M." },
+    brokered: true
+  },
+  {
+    id: "1721-santa-clara",
+    type: "On the Market",
+    title: "1721 Santa Clara Ct",
+    location: "Grand Prairie, TX",
+    closed: "November 2026",
+    summary: "Sold as-is on the open market to a cash buyer who paid more than an investor offer.",
+    detail: "The seller came to us after a previous investor wasted his time. We listed it as-is so he could get top dollar and still close with a cash buyer, who is moving in.",
+    photos: [
+      { src: "/deals/1721-santa-clara-front.jpg", alt: "Front of 1721 Santa Clara Ct in Grand Prairie" },
+      { src: "/deals/1721-santa-clara-kitchen.jpg", alt: "Kitchen at 1721 Santa Clara Ct" }
+    ],
+    brokered: true
+  },
+  {
+    id: "irving-off-market",
+    type: "Off-Market",
+    title: "Irving, TX",
+    location: "",
+    closed: "2024",
+    summary: "Overwhelmed homeowner, sold off-market to a local investor who rebuilt it.",
+    photos: [
+      { src: "/deals/irving-english-before-front.jpg", alt: "Irving home before the rebuild", label: "Before" },
+      { src: "/deals/irving-english-after-front.jpg", alt: "Irving home after the rebuild", label: "After" },
+      { src: "/deals/irving-english-before-living.jpg", alt: "Irving living room before the rebuild", label: "Before" },
+      { src: "/deals/irving-english-after-living.jpg", alt: "Irving living room after the rebuild", label: "After" }
+    ],
+    brokered: false
+  }
+];
+---
+
+<Layout title="Recent Deals" description="Recent Whitecap Estates sales across DFW, from remodeled listings to as-is sales, inherited homes and off-market deals.">
+
+  <section class="page-hero navy-bg">
+    <div class="container">
+      <span class="section-label" style="color: var(--accent-light);">Track Record</span>
+      <h1>Recent Deals</h1>
+      <p class="hero-sub">A look at homes we've recently sold, listed on the market or handled off-market. Every situation is different, and we'll tell you honestly which path fits yours.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container deals-grid">
+      {deals.map(d => (
+        <article class="deal-card" id={d.id}>
+          <div class="deal-photos">
+            {d.photos.map(p => (
+              <figure>
+                <img src={p.src} alt={p.alt} loading="lazy" />
+                {p.label && <figcaption>{p.label}</figcaption>}
+              </figure>
+            ))}
+          </div>
+          <div class="deal-body">
+            <div class="deal-meta">
+              <span class="deal-type">{d.type}</span>
+              <span class="deal-date">Closed {d.closed}</span>
+            </div>
+            <h2>{d.title}</h2>
+            {d.location && <p class="deal-location">{d.location}</p>}
+            <p class="deal-summary">{d.summary}</p>
+            {d.detail && <p>{d.detail}</p>}
+            {d.review && (
+              <blockquote class="deal-review">
+                <div class="stars" aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <p>&ldquo;{d.review.quote}&rdquo;</p>
+                <cite>{d.review.who}, Google review</cite>
+              </blockquote>
+            )}
+            {d.brokered && <p class="deal-broker">Brokered by Corey Simpson &amp; Associates</p>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="off-white-bg text-center">
+    <div class="container" style="max-width: 640px;">
+      <h2>Thinking About Selling?</h2>
+      <p>Tell us about your home and we'll show you your options, a cash offer, a market listing, or both side by side. No pressure.</p>
+      <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 24px;">
+        <a href="/cash-offer" class="btn btn-primary">Get a Cash Offer or Value Estimate</a>
+        <a href="/contact" class="btn btn-outline-navy">Book a Free Call</a>
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+.page-hero { padding: 72px 24px 64px; }
+.page-hero h1 { color: var(--white); margin-top: 12px; }
+.hero-sub { color: rgba(255,255,255,0.8); max-width: 560px; margin-top: 12px; }
+
+.deals-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+
+.deal-card {
+  background: var(--white);
+  border: 1px solid var(--gray-light);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  scroll-margin-top: 90px;
+  display: flex;
+  flex-direction: column;
+}
+
+.deal-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--gray-light); }
+.deal-photos figure { margin: 0; position: relative; aspect-ratio: 4 / 3; }
+.deal-photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.deal-photos figcaption {
+  position: absolute; left: 8px; bottom: 8px;
+  background: var(--navy); color: var(--white);
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 20px;
+}
+
+.deal-body { padding: 24px 28px 28px; }
+.deal-meta { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.deal-type {
+  background: var(--accent-light); color: var(--navy-dark);
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 20px;
+}
+.deal-date { font-size: 0.82rem; color: var(--gray-mid); }
+.deal-body h2 { font-size: 1.35rem; margin: 0 0 2px; }
+.deal-location { font-size: 0.92rem; color: var(--gray-text); margin: 0 0 12px; }
+.deal-summary { font-weight: 600; color: var(--navy); }
+
+.deal-review {
+  margin: 18px 0 0; padding: 16px 18px;
+  background: var(--off-white); border-left: 3px solid var(--accent); border-radius: 4px;
+}
+.deal-review .stars { color: var(--accent); letter-spacing: 2px; margin-bottom: 6px; }
+.deal-review p { margin: 0 0 8px; font-style: italic; }
+.deal-review cite { font-size: 0.82rem; font-style: normal; font-weight: 600; color: var(--gray-text); }
+
+.deal-broker { font-size: 0.78rem; color: var(--gray-text); margin: 16px 0 0; }
+
+@media (max-width: 900px) {
+  .deals-grid { grid-template-columns: 1fr; }
+}
+</style>
