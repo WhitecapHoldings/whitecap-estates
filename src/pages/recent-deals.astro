@@ -45,6 +45,20 @@ const deals = [
     brokered: true
   },
   {
+    id: "1440-baffin-bay",
+    type: "On the Market",
+    title: "1440 Baffin Bay Dr",
+    location: "Plano, TX",
+    closed: "February 2026",
+    summary: "Used a VA assumable loan to widen the buyer pool and protect the seller's proceeds.",
+    detail: "The home needed cosmetic updates and a creative pricing approach. By offering the existing VA loan for assumption, we reached buyers beyond conventional financing, and the seller netted more than a cash offer would have produced.",
+    photos: [
+      { src: "/deals/1440-baffin-bay-front.jpg", alt: "Front of 1440 Baffin Bay Dr in Plano" },
+      { src: "/deals/1440-baffin-bay-living.jpg", alt: "Living room at 1440 Baffin Bay Dr" }
+    ],
+    brokered: true
+  },
+  {
     id: "irving-off-market",
     type: "Off-Market",
     title: "Irving, TX",
@@ -61,18 +75,16 @@ const deals = [
   }
 ];
 
-// Additional 2026 closings from the Master Deal Board. Deal type not confirmed yet, so city only.
+// Additional 2026 closings from the Master Deal Board. City only until deal type and story are confirmed.
 const moreClosings = [
   { city: "Fort Worth", when: "February 2026" },
-  { city: "Plano", when: "Early 2026" },
   { city: "Burleson", when: "Early 2026" },
   { city: "Dallas", when: "Early 2026" },
   { city: "Azle", when: "Early 2026" },
   { city: "Mesquite", when: "Early 2026" },
   { city: "Garland", when: "Early 2026" },
   { city: "Rockwall", when: "Early 2026" },
-  { city: "DFW", when: "Early 2026" },
-  { city: "DFW", when: "Early 2026" }
+  { city: "DFW", when: "Early 2026", note: "Subject-to" }
 ];
 ---
 
@@ -130,7 +142,7 @@ const moreClosings = [
       </div>
       <ul class="closings-list">
         {moreClosings.map(c => (
-          <li><span class="closing-city">{c.city}, TX</span><span class="closing-when">Closed {c.when}</span></li>
+          <li><span class="closing-city">{c.city}, TX</span><span class="closing-when">{c.note && `${c.note} · `}Closed {c.when}</span></li>
         ))}
       </ul>
     </div>
