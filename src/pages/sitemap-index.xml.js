@@ -1,6 +1,6 @@
 // Lists every static page for search engines. New pages are picked up automatically.
 const pages = import.meta.glob('./**/*.astro');
-const exclude = ['/thank-you/'];
+const exclude = ['/thank-you/', '/404/'];
 
 export function GET({ site }) {
   const urls = Object.keys(pages)
