@@ -87,7 +87,7 @@ const when = d => {
 };
 const moreClosings = allDeals
   .filter(d => !cardIds.has(d.id))
-  .map(d => ({ city: d.city, when: when(d), note: d.dealType === 'Creative' ? 'Subject-to' : '' }));
+  .map(d => ({ city: d.city, when: when(d), note: d.note || '' }));
 ---
 
 <Layout title="Recent Deals" description="Recent Whitecap Estates sales across DFW, from remodeled listings to as-is sales, inherited homes and off-market deals.">
@@ -146,7 +146,7 @@ const moreClosings = allDeals
   <section class="more-closings">
     <div class="container">
       <div class="text-center">
-        <span class="section-label">Also Closed in 2026</span>
+        <span class="section-label">Also Closed</span>
         <h2>More Recent Closings</h2>
         <div class="divider"></div>
       </div>

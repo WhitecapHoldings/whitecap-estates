@@ -52,6 +52,20 @@
     "blurb": "Offered the seller's VA loan for assumption to widen the buyer pool."
   },
   {
+    "id": "plano-creative-2025",
+    "city": "Plano",
+    "zip": null,
+    "lat": 33.0198,
+    "lng": -96.6989,
+    "dealType": "Creative",
+    "closeDate": "2025",
+    "isMLS": false,
+    "note": "Creative terms",
+    "blurb": "Planned as a listing. The seller chose to sell to us as-is, on terms.",
+    "verify": true,
+    "verifyNote": "Confirm closing month and that it closed on terms."
+  },
+  {
     "id": "irving-off-market",
     "city": "Irving",
     "zip": null,
@@ -72,11 +86,12 @@
     "lat": 32.7532,
     "lng": -97.3327,
     "dealType": null,
-    "closeDate": "2026-02",
+    "closeDate": "2026",
     "isMLS": false,
     "blurb": "One of our recent DFW closings.",
     "verify": true,
-    "verifyNote": "Confirm deal type, closing month and whether it was an MLS listing."
+    "verifyNote": "Confirm deal type, closing month and whether it was an MLS listing. The deal board shows 02/02/2026 as the contract date, not the closing date.",
+    "closeLabel": "Early 2026"
   },
   {
     "id": "burleson-2026",
@@ -174,6 +189,7 @@
     "isMLS": false,
     "blurb": "Closed as a subject-to deal.",
     "verify": true,
-    "verifyNote": "City unknown, so it has no map pin. Confirm city, closing month and how we were involved."
+    "verifyNote": "City unknown, so it has no map pin. Confirm city, closing month and how we were involved.",
+    "note": "Subject-to"
   }
 ]
