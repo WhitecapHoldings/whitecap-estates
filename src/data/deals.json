@@ -63,7 +63,7 @@
     "note": "Creative terms",
     "blurb": "Planned as a listing. The seller chose to sell to us as-is, on terms.",
     "verify": true,
-    "verifyNote": "Confirm closing month and that it closed on terms."
+    "verifyNote": "Confirm closing month."
   },
   {
     "id": "irving-off-market",
@@ -178,18 +178,18 @@
     "verifyNote": "Confirm deal type, closing month and whether it was an MLS listing."
   },
   {
-    "id": "dfw-subject-to-2026",
-    "city": "DFW",
+    "id": "wylie-subject-to-2026",
+    "city": "Wylie",
     "zip": null,
-    "lat": null,
-    "lng": null,
+    "lat": 33.0151,
+    "lng": -96.5389,
     "dealType": "Creative",
     "closeDate": "2026",
     "closeLabel": "Early 2026",
     "isMLS": false,
     "blurb": "Closed as a subject-to deal.",
     "verify": true,
-    "verifyNote": "City unknown, so it has no map pin. Confirm city, closing month and how we were involved.",
+    "verifyNote": "Confirm closing month.",
     "note": "Subject-to"
   }
 ]

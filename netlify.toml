@@ -16,17 +16,32 @@
 
 [[redirects]]
   from = "/blog/how-probate-works-when-there-is-no-will-in-texas"
-  to = "/blog/selling-a-family-home-when-there-is-no-will-in-texas/"
+  to = "/blog/what-happens-to-a-house-when-someone-dies-in-texas/"
   status = 301
 
 [[redirects]]
   from = "/blog/how-to-set-up-a-trust-to-avoid-probate-in-texas"
-  to = "/blog/should-you-put-your-texas-home-in-a-trust-before-you-sell/"
+  to = "/blog/what-happens-to-a-house-when-someone-dies-in-texas/"
   status = 301
 
 [[redirects]]
   from = "/blog/questions-to-ask-when-interviewing-a-probate-attorney-in-texas"
-  to = "/blog/questions-to-ask-an-attorney-before-selling-an-inherited-house-in-texas/"
+  to = "/blog/common-mistakes-to-avoid-when-selling-an-inherited-property-in-texas/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/what-an-executor-can-and-cant-do-with-real-estate-in-texas"
+  to = "/blog/can-you-sell-an-inherited-house-before-the-estate-is-settled-in-texas/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/what-is-a-muniment-of-title-in-texas-and-when-does-it-apply"
+  to = "/blog/can-you-sell-an-inherited-house-before-the-estate-is-settled-in-texas/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/how-to-sell-an-inherited-house-without-going-to-court-in-texas"
+  to = "/blog/can-you-sell-an-inherited-house-before-the-estate-is-settled-in-texas/"
   status = 301
 
 [[redirects]]
