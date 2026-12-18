@@ -6,6 +6,18 @@ import allDeals from '../data/deals.json';
 // Rule: on-market deals show the full address. Off-market deals show city (and subdivision) only.
 const deals = [
   {
+    id: "mesquite-2026-12",
+    type: "Off-Market",
+    title: "Mesquite, TX",
+    location: "",
+    closed: "December 2026",
+    summary: "Family home, sold as-is and off-market.",
+    photos: [
+      { src: "/deals/mesquite-2026-12-front.jpg", alt: "Front of a brick ranch home in Mesquite" }
+    ],
+    brokered: false
+  },
+  {
     id: "4801-elm-ridge",
     type: "On the Market",
     title: "4801 Elm Ridge",
@@ -47,6 +59,57 @@ const deals = [
     brokered: true
   },
   {
+    id: "plano-2026-11",
+    type: "Off-Market",
+    title: "Plano, TX",
+    location: "",
+    closed: "November 2026",
+    summary: "Direct as-is offer with a flexible closing date.",
+    detail: "The house needed work, and the owners needed some flexibility on timing. We put a cash offer in front of them after a walkthrough and kept the closing date open while they decided.",
+    photos: [
+      { src: "/deals/plano-2026-11-front.jpg", alt: "Front of a white brick home in Plano" }
+    ],
+    brokered: false
+  },
+  {
+    id: "dallas-2026-11",
+    type: "Off-Market",
+    title: "Dallas, TX",
+    location: "Condo",
+    closed: "November 2026",
+    summary: "Upstairs condo with original finishes, sold as-is and off-market.",
+    photos: [
+      { src: "/deals/dallas-condo-2026-11-exterior.jpg", alt: "Exterior stairs of a Dallas condo" },
+      { src: "/deals/dallas-condo-2026-11-bath.jpg", alt: "Original bathroom in a Dallas condo" }
+    ],
+    brokered: false
+  },
+  {
+    id: "mesquite-2026-06",
+    type: "Off-Market",
+    title: "Mesquite, TX",
+    location: "",
+    closed: "June 2026",
+    summary: "Original finishes inside and out. Sold as-is, with no repairs.",
+    photos: [
+      { src: "/deals/mesquite-2026-06-front.jpg", alt: "Front of a red brick home in Mesquite" }
+    ],
+    brokered: false
+  },
+  {
+    id: "balch-springs-2026-06",
+    type: "Off-Market",
+    title: "Balch Springs, TX",
+    location: "",
+    closed: "June 2026",
+    summary: "Sold as-is and off-market.",
+    photos: [
+      { src: "/deals/balch-springs-2026-06-room.jpg", alt: "Bedroom in a Balch Springs home" },
+      { src: "/deals/balch-springs-2026-06-bath.jpg", alt: "Bathroom in a Balch Springs home" }
+    ],
+    brokered: false
+  },
+  {
     id: "1440-baffin-bay",
     type: "On the Market",
     title: "1440 Baffin Bay Dr",
@@ -61,11 +124,38 @@ const deals = [
     brokered: true
   },
   {
+    id: "640-three-tee-ct",
+    type: "On the Market",
+    title: "640 Three Tee Ct",
+    location: "Grand Prairie, TX",
+    closed: "September 2025",
+    summary: "The seller had a cash offer in hand. Listing it netted more.",
+    detail: "This is why we compare. We put the listing number next to the cash number, and the market came out ahead.",
+    photos: [
+      { src: "/deals/640-three-tee-exterior.jpg", alt: "Exterior of 640 Three Tee Ct in Grand Prairie" },
+      { src: "/deals/640-three-tee-living.jpg", alt: "Living room at 640 Three Tee Ct" }
+    ],
+    brokered: true
+  },
+  {
+    id: "plano-creative-2025",
+    type: "Creative Terms",
+    title: "Plano, TX",
+    location: "",
+    closed: "July 2025",
+    summary: "Planned as a listing. The seller chose to sell to us as-is, on terms.",
+    photos: [
+      { src: "/deals/plano-2025-07-kitchen.jpg", alt: "Kitchen in a Plano home" },
+      { src: "/deals/plano-2025-07-living.jpg", alt: "Living area in a Plano home" }
+    ],
+    brokered: false
+  },
+  {
     id: "irving-off-market",
     type: "Off-Market",
     title: "Irving, TX",
     location: "",
-    closed: "2024",
+    closed: "June 2025",
     summary: "Sold off-market, as-is, to a local investor who rebuilt it.",
     photos: [
       { src: "/deals/irving-english-before-front.jpg", alt: "Irving home before the rebuild", label: "Before" },
@@ -87,7 +177,8 @@ const when = d => {
 };
 const moreClosings = allDeals
   .filter(d => !cardIds.has(d.id))
-  .map(d => ({ city: d.city, when: when(d), note: d.note || '' }));
+  .map(d => ({ city: d.city, year: d.closeDate.slice(0, 4), when: when(d), note: d.note || (d.dealType === 'Closed' ? '' : d.dealType) || '' }));
+const closingYears = [...new Set(moreClosings.map(c => c.year))];
 ---
 
 <Layout title="Recent Deals" description="Recent Whitecap Estates sales across DFW, from remodeled listings to as-is sales, inherited homes and off-market deals.">
@@ -103,7 +194,7 @@ const moreClosings = allDeals
   <section class="map-section">
     <div class="container">
       <h2>We've Closed Deals in Your Neighborhood</h2>
-      <p>Tap a pin for details. Off-market deals show the city only, so those pins are approximate.</p>
+      <p>{allDeals.length} closings since late 2023. Tap a pin for details. Only homes we listed show an address. All other pins are approximate.</p>
       <DealsMap />
     </div>
   </section>
@@ -150,11 +241,16 @@ const moreClosings = allDeals
         <h2>More Recent Closings</h2>
         <div class="divider"></div>
       </div>
-      <ul class="closings-list">
-        {moreClosings.map(c => (
-          <li><span class="closing-city">{c.city}, TX</span><span class="closing-when">{c.note && `${c.note} · `}Closed {c.when}</span></li>
-        ))}
-      </ul>
+      {closingYears.map(y => (
+        <div class="closings-year">
+          <h3>{y}</h3>
+          <ul class="closings-list">
+            {moreClosings.filter(c => c.year === y).map(c => (
+              <li><span class="closing-city">{c.city}, TX</span><span class="closing-when">{c.note && `${c.note} · `}{c.when}</span></li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </div>
   </section>
 
@@ -195,6 +291,7 @@ const moreClosings = allDeals
 
 .deal-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--gray-light); }
 .deal-photos figure { margin: 0; position: relative; aspect-ratio: 4 / 3; }
+.deal-photos figure:only-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
 .deal-photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .deal-photos figcaption {
   position: absolute; left: 8px; bottom: 8px;
@@ -226,8 +323,10 @@ const moreClosings = allDeals
 .deal-broker { font-size: 0.78rem; color: var(--gray-text); margin: 16px 0 0; }
 
 .more-closings { padding-top: 0; }
+.closings-year { margin-top: 32px; }
+.closings-year h3 { margin-bottom: 0; }
 .closings-list {
-  list-style: none; margin: 32px 0 0; padding: 0;
+  list-style: none; margin: 14px 0 0; padding: 0;
   display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px;
 }
 .closings-list li {
