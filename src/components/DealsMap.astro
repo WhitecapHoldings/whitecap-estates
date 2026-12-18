@@ -1,0 +1,153 @@
+---
+import allDeals from '../data/deals.json';
+
+const { compact = false } = Astro.props;
+
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const formatDate = d => {
+  if (d.closeLabel) return d.closeLabel;
+  const [y, m] = d.closeDate.split('-');
+  return m ? `${months[m - 1]} ${y}` : y;
+};
+
+// Only public fields reach the browser. Street addresses are sent for MLS deals only.
+const pins = allDeals
+  .filter(d => d.lat !== null && d.lng !== null)
+  .map(d => ({
+    lat: d.lat,
+    lng: d.lng,
+    city: d.city,
+    type: d.dealType || 'Closed',
+    when: formatDate(d),
+    blurb: d.blurb,
+    mls: d.isMLS,
+    address: d.isMLS ? d.address : undefined
+  }));
+
+const types = [...new Set(pins.map(p => p.type))];
+const slug = t => t.toLowerCase().replace(/[^a-z]+/g, '-');
+---
+
+<div class:list={['deals-map', { compact }]} data-deals-map data-pins={JSON.stringify(pins)}>
+  {!compact && (
+    <div class="map-filters" role="group" aria-label="Filter deals by type">
+      <button type="button" class="map-filter" data-type="all" aria-pressed="true">All</button>
+      {types.map(t => (
+        <button type="button" class="map-filter" data-type={t} aria-pressed="false">
+          <span class={`dot pin-${slug(t)}`}></span>{t === 'Closed' ? 'Other Closings' : t}
+        </button>
+      ))}
+    </div>
+  )}
+  <div class="map-canvas" role="region" aria-label="Map of recent Whitecap Estates deals in DFW"></div>
+</div>
+
+<script>
+  import type { Marker } from 'leaflet';
+
+  type Pin = { lat: number; lng: number; city: string; type: string; when: string; blurb: string; mls: boolean; address?: string };
+
+  const slug = (t: string) => t.toLowerCase().replace(/[^a-z]+/g, '-');
+
+  function popup(p: Pin) {
+    const el = document.createElement('div');
+    el.className = 'deal-popup';
+    const add = (tag: string, text: string) => {
+      const n = document.createElement(tag);
+      n.textContent = text;
+      el.append(n);
+    };
+    add('strong', p.address ? `${p.address}, ${p.city}` : `${p.city}, TX`);
+    add('span', p.type === 'Closed' ? `Closed ${p.when}` : `${p.type} · ${p.when}`);
+    add('p', p.blurb);
+    if (p.mls) add('small', 'Brokered by Corey Simpson & Associates');
+    return el;
+  }
+
+  async function start(root: HTMLElement) {
+    const [{ default: L }] = await Promise.all([import('leaflet'), import('leaflet/dist/leaflet.css')]);
+    const pins: Pin[] = JSON.parse(root.dataset.pins || '[]');
+    const canvas = root.querySelector<HTMLElement>('.map-canvas')!;
+    const map = L.map(canvas, { scrollWheelZoom: false });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 16,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    const markers: { pin: Pin; marker: Marker }[] = pins.map(pin => ({
+      pin,
+      marker: L.marker([pin.lat, pin.lng], {
+        title: `${pin.city}, TX`,
+        alt: `Deal in ${pin.city}, TX`,
+        icon: L.divIcon({ className: `deal-pin pin-${slug(pin.type)}`, iconSize: [22, 22], popupAnchor: [0, -10] })
+      }).bindPopup(popup(pin), { maxWidth: 240 }).addTo(map)
+    }));
+
+    map.fitBounds(L.latLngBounds(pins.map(p => [p.lat, p.lng] as [number, number])), { padding: [28, 28] });
+
+    root.querySelectorAll<HTMLButtonElement>('.map-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const type = btn.dataset.type;
+        root.querySelectorAll('.map-filter').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        map.closePopup();
+        markers.forEach(({ pin, marker }) => {
+          if (type === 'all' || pin.type === type) marker.addTo(map);
+          else marker.remove();
+        });
+      });
+    });
+  }
+
+  // Load Leaflet only when the map is about to scroll into view.
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      observer.unobserve(entry.target);
+      start(entry.target as HTMLElement);
+    });
+  }, { rootMargin: '300px' });
+  document.querySelectorAll('[data-deals-map]').forEach(el => observer.observe(el));
+</script>
+
+<style is:global>
+.deals-map .map-canvas {
+  height: 480px;
+  background: var(--gray-light);
+  border: 1px solid var(--gray-light);
+  border-radius: var(--border-radius);
+  position: relative;
+  z-index: 0;
+}
+.deals-map.compact .map-canvas { height: 340px; }
+
+.map-filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 16px; }
+.map-filter {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 40px; padding: 8px 16px;
+  background: var(--white); color: var(--navy);
+  border: 1px solid var(--gray-mid); border-radius: 20px;
+  font: 600 0.88rem var(--font-body); cursor: pointer;
+}
+.map-filter[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--white); }
+.map-filter:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.map-filter .dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--white); }
+
+.deal-pin { border-radius: 50%; border: 3px solid var(--white); box-shadow: 0 1px 6px rgba(17, 40, 64, 0.5); }
+.pin-listed-and-sold { background: var(--navy); }
+.pin-off-market-cash { background: #b5762a; }
+.pin-creative { background: #2f7d6b; }
+.pin-buyer-rep { background: #7a4b8c; }
+.pin-lease { background: #a8443d; }
+.pin-closed { background: #6f8092; }
+
+.deal-popup { font-family: var(--font-body); display: flex; flex-direction: column; gap: 4px; }
+.deal-popup strong { color: var(--navy); font-size: 1rem; }
+.deal-popup span { color: var(--gray-text); font-size: 0.82rem; }
+.deals-map .deal-popup p { margin: 4px 0 0; font-size: 0.88rem; line-height: 1.45; }
+.deal-popup small { color: var(--gray-text); margin-top: 4px; }
+
+@media (max-width: 600px) {
+  .deals-map .map-canvas { height: 380px; }
+  .deals-map.compact .map-canvas { height: 300px; }
+}
+</style>

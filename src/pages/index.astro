@@ -1,18 +1,19 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import DealsMap from '../components/DealsMap.astro';
 ---
 
-<Layout title="Whitecap Estates - DFW Real Estate" description="Whitecap Estates is a DFW-based team of licensed Texas Realtors. Sell your home on the market or get a direct cash offer, with deep experience in probate and complex sales.">
+<Layout title="Sell Your DFW Home: Compare Every Option" description="Local DFW Realtors and investors. We show you what your home would net listed, sold as-is for cash, or on creative terms, then help you pick the best fit.">
 
   <!-- HERO -->
   <section class="hero">
     <div class="hero-overlay"></div>
     <div class="container hero-content">
-      <span class="section-label">Local Property Solution Experts</span>
-      <h1>Sell Your DFW Home Your Way: List It or Get a Cash Offer</h1>
-      <p class="hero-sub">We're a DFW-based team of licensed Texas Realtors. We can list your home for top dollar, buy it directly as-is, or show you both side by side. We have deep experience with probate, inherited property, and complex sales, but we help any homeowner who wants honest options.</p>
+      <span class="section-label">Your DFW Neighbors in Real Estate</span>
+      <h1>Every Way to Sell Your Home, Side by Side</h1>
+      <p class="hero-sub">We're local Realtors and investors who have closed deals in your area. List it, sell it as-is for cash, or use creative terms. We lay out what each one nets, then help you pick the best fit.</p>
       <div class="hero-edge">
-        We can buy it directly, list it publicly, or help you compare both paths. You decide what's right.
+        We start with a consultation, not a pitch. You see the numbers for every option, and you decide.
       </div>
       <div class="hero-actions">
         <a href="/cash-offer" class="btn btn-primary">Get a Cash Offer or Value Estimate</a>
@@ -37,32 +38,48 @@ import Layout from '../layouts/Layout.astro';
     </div>
   </section>
 
+  <!-- DEALS MAP -->
+  <section class="home-map">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Local Proof</span>
+        <h2>We've Closed Deals in Your Neighborhood</h2>
+        <div class="divider"></div>
+        <p class="section-intro">A sample of recent closings across DFW. Tap a pin to see what we did.</p>
+      </div>
+      <DealsMap compact />
+      <div class="text-center" style="margin-top: 28px;">
+        <a href="/recent-deals" class="btn btn-outline-navy">See Recent Deals</a>
+      </div>
+    </div>
+  </section>
+
   <!-- WHO WE HELP -->
   <section class="who-we-help off-white-bg">
     <div class="container">
       <div class="two-col">
         <div class="col-text">
-          <span class="section-label">Who We Work With</span>
-          <h2>Whatever Your Situation, We Have a Way to Sell It</h2>
+          <span class="section-label">The Consultative Approach</span>
+          <h2>Most People Offer You One Way to Sell. We Show You All of Them.</h2>
           <div class="divider"></div>
-          <p>Some sales are straightforward. Others come with repairs, tight timelines, inherited property, or out-of-state owners. We handle both, with the same honest guidance on every deal.</p>
+          <p>Agents want the listing. Investors want the discount. We do both, so we have no reason to push you toward either. We look at your house, your timeline, and your numbers, then tell you what we'd do.</p>
           <a href="/about" class="btn btn-outline-navy" style="margin-top: 8px;">About Whitecap Estates</a>
         </div>
         <div class="col-cards">
           <div class="help-card">
             <div class="help-icon">01</div>
-            <h4>Selling a home the traditional way</h4>
+            <h4>List it on the market</h4>
             <p>Full-service listing across DFW with MLS exposure, local pricing, and an experienced team.</p>
           </div>
           <div class="help-card">
             <div class="help-icon">02</div>
-            <h4>Selling fast or as-is</h4>
+            <h4>Sell it as-is for cash</h4>
             <p>Need to move quickly or don't want to fix anything? We can make a direct cash offer and close on your timeline.</p>
           </div>
           <div class="help-card">
             <div class="help-icon">03</div>
-            <h4>Inherited or probate property</h4>
-            <p>Our deepest specialty. We know how to work within the legal process, not against it.</p>
+            <h4>Use creative terms</h4>
+            <p>Seller financing, loan assumptions, and other structures that can beat a discounted price when your loan or timeline allows it.</p>
           </div>
         </div>
       </div>
@@ -73,9 +90,9 @@ import Layout from '../layouts/Layout.astro';
   <section class="buy-or-list">
     <div class="container text-center">
       <span class="section-label">Our Edge</span>
-      <h2>Most Sellers Think It's a Lowball Cash Offer or a Long Listing. You Can See Both.</h2>
+      <h2>It's Not Just a Lowball Offer or a Long Listing</h2>
       <div class="divider"></div>
-      <p class="section-intro">We're licensed Realtors and active investors, so we can show you both paths honestly.</p>
+      <p class="section-intro">We're licensed Texas Realtors, and we invest here too. We can show you each path honestly.</p>
       <div class="edge-grid">
         <div class="edge-card">
           <div class="edge-icon">&#8594;</div>
@@ -91,8 +108,8 @@ import Layout from '../layouts/Layout.astro';
         <div class="edge-or">or</div>
         <div class="edge-card">
           <div class="edge-icon">&#8594;</div>
-          <h4>We Can Help You Compare Both</h4>
-          <p>We'll show you what each path looks like in real numbers so you can decide.</p>
+          <h4>We Can Structure Something Else</h4>
+          <p>Seller financing or a loan assumption, when it nets you more. We'll show you the numbers.</p>
         </div>
       </div>
     </div>
@@ -110,43 +127,57 @@ import Layout from '../layouts/Layout.astro';
         <div class="situation-item">
           <div class="situation-check">&#10003;</div>
           <div>
-            <h4>The house needs repairs or is full of belongings</h4>
-            <p>We buy as-is and handle the cleanout, or we can list it as it stands.</p>
+            <h4>The house is dated or needs repairs</h4>
+            <p>Sell it as-is, or let us show you which fixes would pay for themselves.</p>
           </div>
         </div>
         <div class="situation-item">
           <div class="situation-check">&#10003;</div>
           <div>
-            <h4>You need to sell on a deadline</h4>
-            <p>Relocating or on a tight timeline? We can move quickly.</p>
+            <h4>You inherited a house</h4>
+            <p>We'll work with everyone involved, together or separately, and put the same numbers in front of each person.</p>
           </div>
         </div>
         <div class="situation-item">
           <div class="situation-check">&#10003;</div>
           <div>
-            <h4>You inherited the property</h4>
-            <p>We know the probate side and can work with the whole family, together or separately.</p>
+            <h4>You're a landlord who's ready to be done</h4>
+            <p>Tenants can stay. We'll compare selling occupied with selling vacant.</p>
           </div>
         </div>
         <div class="situation-item">
           <div class="situation-check">&#10003;</div>
           <div>
-            <h4>You live out of state</h4>
-            <p>You don't need to be in Texas to work with us. We handle the local side and keep you informed.</p>
+            <h4>You're relocating</h4>
+            <p>Tell us your date. We'll show you which options can meet it.</p>
           </div>
         </div>
         <div class="situation-item">
           <div class="situation-check">&#10003;</div>
           <div>
-            <h4>Mortgage, back taxes, or liens</h4>
-            <p>These don't disqualify a sale. In most cases they're settled at closing from the proceeds.</p>
+            <h4>Your listing expired or sat on the market</h4>
+            <p>We'll tell you why we think it didn't sell and what we'd change.</p>
           </div>
         </div>
         <div class="situation-item">
           <div class="situation-check">&#10003;</div>
           <div>
-            <h4>You just want to know what it's worth</h4>
-            <p>We'll give you an honest valuation with no commitment.</p>
+            <h4>You have a low-rate loan</h4>
+            <p>A loan assumption or seller financing may net you more than a discounted price.</p>
+          </div>
+        </div>
+        <div class="situation-item">
+          <div class="situation-check">&#10003;</div>
+          <div>
+            <h4>You own commercial property</h4>
+            <p>Same approach: what it's worth, who would buy it, and which structure fits.</p>
+          </div>
+        </div>
+        <div class="situation-item">
+          <div class="situation-check">&#10003;</div>
+          <div>
+            <h4>You want to compare a listing with a cash offer</h4>
+            <p>You'll get both numbers side by side, with no commitment.</p>
           </div>
         </div>
       </div>
@@ -166,13 +197,13 @@ import Layout from '../layouts/Layout.astro';
         <div class="step">
           <div class="step-num">1</div>
           <h4>We Talk</h4>
-          <p>Book a free call. Tell us what's going on. No scripts, no sales pitch. Just an honest conversation about where your family is at.</p>
+          <p>Book a free call. Tell us what's going on. No scripts, no sales pitch. Just an honest conversation about the house and your goals.</p>
         </div>
         <div class="step-arrow">&#8594;</div>
         <div class="step">
           <div class="step-num">2</div>
           <h4>We Look at Options</h4>
-          <p>Cash offer, traditional listing, or something in between. We'll show you what makes the most sense based on your property and your situation.</p>
+          <p>Listing, as-is cash sale, or creative terms. We'll show you what each one nets and which we'd pick.</p>
         </div>
         <div class="step-arrow">&#8594;</div>
         <div class="step">
@@ -193,7 +224,7 @@ import Layout from '../layouts/Layout.astro';
         <h2>We're Not a National Operation Running Deals From a Call Center</h2>
         <div class="divider"></div>
         <p style="color: rgba(255,255,255,0.8);">Our team grew up in Rockwall and McKinney. We live and work in Plano. We've spent our whole lives in this market and have been doing deals here for years. When we evaluate a property, price a listing, or make a cash offer, we're pulling from real local knowledge, not a spreadsheet someone built in another state.</p>
-        <p style="color: rgba(255,255,255,0.8);">Probate is one of our deepest specialties, and we bring the same local knowledge to every sale across DFW, from standard listings to as-is cash purchases.</p>
+        <p style="color: rgba(255,255,255,0.8);">That goes for a standard listing, an as-is cash purchase, or a deal that needs a creative structure.</p>
         <a href="/about" class="btn btn-outline" style="margin-top: 8px;">Meet the Team</a>
       </div>
       <div class="local-stats">
@@ -202,8 +233,8 @@ import Layout from '../layouts/Layout.astro';
           <span>Transactions across DFW</span>
         </div>
         <div class="stat-box">
-          <strong>100+</strong>
-          <span>Probate deals closed in the Metroplex</span>
+          <strong>Every Option</strong>
+          <span>List, sell as-is, or creative terms, compared side by side</span>
         </div>
         <div class="stat-box">
           <strong>DFW Native</strong>
@@ -216,25 +247,25 @@ import Layout from '../layouts/Layout.astro';
   <!-- RESOURCES PREVIEW -->
   <section class="resources-preview off-white-bg">
     <div class="container text-center">
-      <span class="section-label">Free Resources</span>
-      <h2>Selling an Inherited or Probate Property? Start Here.</h2>
+      <span class="section-label">Free Guides</span>
+      <h2>Do Your Homework First</h2>
       <div class="divider"></div>
-      <p class="section-intro">Probate is one of our specialties. These plain-English guides explain the Texas process so you can make informed decisions without pressure.</p>
+      <p class="section-intro">Plain-English guides to the questions sellers ask us most.</p>
       <div class="resource-cards">
-        <a href="/probate-resources/how-probate-works-in-texas" class="resource-card">
-          <h4>How Probate Works in Texas</h4>
-          <p>A plain-English walkthrough of the Texas probate process, what it involves, and roughly how long it takes.</p>
+        <a href="/blog/cash-offer-vs-listing-your-home-in-dfw-how-to-decide" class="resource-card">
+          <h4>Cash Offer vs. Listing</h4>
+          <p>How the two compare on price, speed, repairs, and what you actually net.</p>
           <span class="read-more">Read the guide &rarr;</span>
         </a>
-        <a href="/probate-resources/what-to-do-with-inherited-property" class="resource-card">
-          <h4>What to Do With an Inherited Property</h4>
-          <p>Your options when a property comes through probate, laid out honestly so you can make the right call for your family.</p>
+        <a href="/blog/selling-a-texas-home-with-an-assumable-mortgage-what-sellers-should-know" class="resource-card">
+          <h4>Selling With an Assumable Loan</h4>
+          <p>When a buyer can take over your FHA or VA loan, and what to ask first.</p>
           <span class="read-more">Read the guide &rarr;</span>
         </a>
-        <a href="/probate-resources/faq" class="resource-card">
-          <h4>Probate FAQ</h4>
-          <p>Answers to the questions we hear most often from families navigating inherited property across DFW.</p>
-          <span class="read-more">Read the FAQ &rarr;</span>
+        <a href="/blog/selling-a-house-in-dfw-common-questions-answered" class="resource-card">
+          <h4>Common Seller Questions</h4>
+          <p>Repairs, liens, tenants, timing, and how we work out a cash offer.</p>
+          <span class="read-more">Read the answers &rarr;</span>
         </a>
       </div>
     </div>

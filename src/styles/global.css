@@ -30,6 +30,9 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Keep jump-link targets clear of the sticky header */
+[id] { scroll-margin-top: 96px; }
+
 body {
   font-family: var(--font-body);
   font-size: 17px;

@@ -3,7 +3,7 @@ import '../styles/global.css';
 
 const { 
   title = 'Whitecap Estates', 
-  description = 'Local DFW probate property experts. We help families navigate inherited property with clarity and no pressure.',
+  description = 'Local DFW Realtors and investors. We lay out every way to sell your home (list it, sell as-is for cash, or creative terms) and help you pick the best fit.',
   image = '/og-image.jpg',
   type = 'website'
 } = Astro.props;
@@ -20,22 +20,14 @@ const schema = {
       "name": "Whitecap Estates",
       "url": "https://whitecapestates.com",
       "telephone": "+14693585646",
-      "description": "DFW probate real estate specialists. Licensed Texas Realtors helping families navigate inherited property in the Dallas-Fort Worth Metroplex.",
+      "description": "Local DFW real estate team of licensed Texas Realtors who also invest here. We help sellers compare a market listing, an as-is cash sale, and creative terms, then pick the best fit.",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Plano",
         "addressRegion": "TX",
         "addressCountry": "US"
       },
-      "areaServed": {
-        "@type": "GeoCircle",
-        "geoMidpoint": {
-          "@type": "GeoCoordinates",
-          "latitude": 33.0198,
-          "longitude": -96.6989
-        },
-        "geoRadius": "80000"
-      },
+      "areaServed": { "@type": "State", "name": "Texas" },
       "sameAs": ["https://www.instagram.com/wchinvest/", "https://www.facebook.com/profile.php?id=61594023420781"]
     },
     {
@@ -104,14 +96,6 @@ const schema = {
       <nav class="site-nav" id="siteNav">
         <a href="/">Home</a>
         <a href="/about">About</a>
-        <div class="nav-dropdown">
-          <a href="/probate-resources" class="nav-dropdown-trigger">Probate Resources</a>
-          <div class="dropdown-menu">
-            <a href="/probate-resources/how-probate-works-in-texas">How Probate Works in Texas</a>
-            <a href="/probate-resources/what-to-do-with-inherited-property">Inherited Property Guide</a>
-            <a href="/probate-resources/faq">FAQ</a>
-          </div>
-        </div>
         <a href="/realty">Realty</a>
         <a href="/recent-deals">Recent Deals</a>
         <a href="/cash-offer">Cash Offer</a>
@@ -130,13 +114,13 @@ const schema = {
     <div class="container footer-inner">
       <div class="footer-brand">
         <img src="/logo.svg" alt="Whitecap Estates" class="footer-logo-img" />
-        <p>Licensed Texas Realtors serving buyers and sellers across the DFW Metroplex. Born and raised in North Texas. Complex transactions are our specialty.</p>
+        <p>Licensed Texas Realtors, born and raised in DFW. We lay out every option for your home and help you pick the best fit.</p>
       </div>
       <div class="footer-links">
         <h4>Resources</h4>
-        <a href="/probate-resources/how-probate-works-in-texas">How Probate Works in Texas</a>
-        <a href="/probate-resources/what-to-do-with-inherited-property">Inherited Property Guide</a>
-        <a href="/probate-resources/faq">FAQ</a>
+        <a href="/blog/what-to-do-with-an-inherited-house-in-texas">Inherited House: 5 Options</a>
+        <a href="/blog/cash-offer-vs-listing-your-home-in-dfw-how-to-decide">Cash Offer vs. Listing</a>
+        <a href="/blog/selling-a-house-in-dfw-common-questions-answered">Seller FAQ</a>
         <a href="/blog">Blog</a>
         <a href="/recent-deals">Recent Deals</a>
       </div>
@@ -154,8 +138,8 @@ const schema = {
     <div class="footer-bottom">
       <div class="container">
         <p>&copy; {new Date().getFullYear()} Whitecap Estates. All rights reserved. | Plano, TX 75074</p>
-        <p class="footer-disclaimer">Whitecap Estates is not a law firm and does not provide legal advice. We help with real estate options related to inherited and probate property. For legal guidance, consult a licensed probate attorney.</p>
-        <p class="footer-disclaimer">Kyle Cheek and Cristian Velez are licensed Texas real estate agents with Corey Simpson &amp; Associates. Whitecap Estates operates as a DBA for real estate services.</p>
+        <p class="footer-disclaimer">Whitecap Estates is not a law firm and does not provide legal advice. For legal guidance, consult a licensed Texas attorney.</p>
+        <p class="footer-disclaimer">Kyle Cheek and Cristian Velez are licensed Texas Realtors with Corey Simpson &amp; Associates. Whitecap Estates operates as a DBA for real estate services.</p>
       </div>
     </div>
   </footer>
@@ -247,39 +231,11 @@ const schema = {
 }
 
 /* Dropdown */
-.nav-dropdown { position: relative; }
 
-.nav-dropdown-trigger { cursor: pointer; }
 
-.dropdown-menu {
-  display: none;
-  position: absolute;
-  top: calc(100% + 12px);
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--white);
-  border: 1px solid var(--gray-light);
-  border-radius: var(--border-radius);
-  box-shadow: 0 8px 24px rgba(26,59,92,0.12);
-  min-width: 220px;
-  padding: 8px 0;
-  z-index: 200;
-}
 
-.dropdown-menu a {
-  display: block;
-  padding: 10px 20px;
-  font-size: 0.88rem;
-  white-space: nowrap;
-  color: var(--navy-dark);
-}
 
-.dropdown-menu a:hover {
-  background: var(--off-white);
-  color: var(--accent);
-}
 
-.nav-dropdown:hover .dropdown-menu { display: block; }
 
 /* Mobile toggle */
 .nav-toggle {
@@ -439,19 +395,7 @@ const schema = {
     border-bottom: none;
   }
 
-  .nav-dropdown .dropdown-menu {
-    position: static;
-    transform: none;
-    box-shadow: none;
-    border: none;
-    padding: 0 0 0 16px;
-    display: block;
-  }
 
-  .dropdown-menu a {
-    padding: 8px 0;
-    border-bottom: 1px solid var(--gray-light);
-  }
 
   .footer-inner {
     grid-template-columns: 1fr;

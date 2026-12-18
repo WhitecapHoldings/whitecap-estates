@@ -1,3 +1,50 @@
 [build]
   command = "npm run build"
   publish = "dist"
+
+# Moved pages. Keep these so old links and search results still work.
+
+[[redirects]]
+  from = "/blog/can-you-sell-a-house-while-in-probate-in-texas"
+  to = "/blog/can-you-sell-an-inherited-house-before-the-estate-is-settled-in-texas/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/texas-probate-timeline-what-families-need-to-know"
+  to = "/blog/how-long-it-takes-to-sell-an-inherited-house-in-texas/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/how-probate-works-when-there-is-no-will-in-texas"
+  to = "/blog/selling-a-family-home-when-there-is-no-will-in-texas/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/how-to-set-up-a-trust-to-avoid-probate-in-texas"
+  to = "/blog/should-you-put-your-texas-home-in-a-trust-before-you-sell/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/questions-to-ask-when-interviewing-a-probate-attorney-in-texas"
+  to = "/blog/questions-to-ask-an-attorney-before-selling-an-inherited-house-in-texas/"
+  status = 301
+
+[[redirects]]
+  from = "/probate-resources/how-probate-works-in-texas"
+  to = "/blog/what-happens-to-a-house-when-someone-dies-in-texas/"
+  status = 301
+
+[[redirects]]
+  from = "/probate-resources/what-to-do-with-inherited-property"
+  to = "/blog/what-to-do-with-an-inherited-house-in-texas/"
+  status = 301
+
+[[redirects]]
+  from = "/probate-resources/faq"
+  to = "/blog/selling-a-house-in-dfw-common-questions-answered/"
+  status = 301
+
+[[redirects]]
+  from = "/probate-resources/*"
+  to = "/blog/"
+  status = 301

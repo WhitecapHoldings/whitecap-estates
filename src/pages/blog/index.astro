@@ -1,7 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 
-// Sample blog posts - replace with real Astro content collections as you add posts
 const posts = [
   {
     slug: "selling-a-texas-home-with-an-assumable-mortgage-what-sellers-should-know",
@@ -18,141 +17,155 @@ const posts = [
     category: "Selling"
   },
   {
+    slug: "what-to-do-with-an-inherited-house-in-texas",
+    title: "What to Do With an Inherited House in Texas: 5 Options Compared",
+    date: "December 2026",
+    excerpt: "List it, sell it as-is for cash, sell on creative terms, rent it, or keep it. The pros and tradeoffs of each option for an inherited Texas house.",
+    category: "Inherited Homes"
+  },
+  {
+    slug: "selling-a-house-in-dfw-common-questions-answered",
+    title: "Selling a House in DFW: Common Questions, Answered",
+    date: "December 2026",
+    excerpt: "Straight answers to what DFW sellers ask us most: cash offers, repairs, liens, tenants, inherited homes, timing, and what it costs to talk to us.",
+    category: "Selling"
+  },
+  {
     slug: "what-happens-to-an-inherited-house-with-tenants-in-texas",
     title: "What Happens to an Inherited House With Tenants in Texas",
     date: "November 2026",
     excerpt: "Inherited a rental or a house with tenants in Texas? Here's what happens to the lease, the rent, and the deposit, and your options for keeping or selling it.",
-    category: "Inherited Property"
+    category: "Inherited Homes"
   },
   {
     slug: "common-mistakes-to-avoid-when-selling-an-inherited-property-in-texas",
     title: "Common Mistakes to Avoid When Selling an Inherited Property in Texas",
     date: "November 2026",
     excerpt: "Selling an inherited home in Texas? Here are the most common mistakes families make, from unclear authority to rushing the first offer, and how to avoid them.",
-    category: "Inherited Property"
+    category: "Inherited Homes"
   },
   {
     slug: "what-to-do-when-you-inherit-a-house-you-dont-want-in-texas",
     title: "What to Do When You Inherit a House You Don't Want in Texas",
     date: "October 2026",
     excerpt: "Inherited a house you can't keep or don't want? Here's a plain-English look at your options in Texas, from selling to renting to disclaiming, and what each one involves.",
-    category: "Inherited Property"
+    category: "Inherited Homes"
   },
   {
     slug: "what-is-a-muniment-of-title-in-texas-and-when-does-it-apply",
-    title: "What Is a Muniment of Title in Texas and When Does It Apply",
+    title: "What Is a Muniment of Title in Texas and When Does It Apply?",
     date: "October 2026",
-    excerpt: "A muniment of title can let Texas families transfer property after a death without a full estate administration. Here's what it is, when it applies, and its limits.",
-    category: "Probate Basics"
+    excerpt: "A muniment of title can put an inherited Texas house in the new owners' names faster. Here's when it applies and what it means when you sell.",
+    category: "Inherited Homes"
   },
   {
     slug: "how-pre-foreclosure-works-in-texas-and-what-your-options-are",
     title: "How Pre-Foreclosure Works in Texas and What Your Options Are",
     date: "October 2026",
     excerpt: "Falling behind on your mortgage in Texas doesn't mean foreclosure is inevitable. Here's how pre-foreclosure works and what options are available to homeowners.",
-    category: "Distressed Property"
+    category: "Homeownership"
   },
   {
     slug: "what-an-executor-can-and-cant-do-with-real-estate-in-texas",
-    title: "What an Executor Can and Can't Do With Real Estate in Texas",
+    title: "Who Can Sign to Sell a Family Home in Texas?",
     date: "September 2026",
-    excerpt: "If you've been named executor of an estate in Texas, here's a plain-English breakdown of what authority you actually have over the property -- and where your limits are.",
-    category: "Probate Basics"
+    excerpt: "Owner, co-owner, trustee, or executor: who can legally sell a Texas home, what each can and can't do, and what title companies ask for.",
+    category: "Inherited Homes"
   },
   {
     slug: "how-capital-gains-tax-works-on-inherited-property-in-texas",
     title: "How Capital Gains Tax Works on Inherited Property in Texas",
     date: "September 2026",
-    excerpt: "Many heirs are surprised to learn they may owe little or no capital gains tax when selling an inherited home. Here's what you need to know before you sell.",
-    category: "Inherited Property"
+    excerpt: "Many sellers owe little or no capital gains tax on an inherited home. Here's how the step-up in basis works and what to know before you sell.",
+    category: "Inherited Homes"
   },
   {
     slug: "how-to-handle-an-inherited-house-with-a-mortgage-in-texas",
     title: "How to Handle an Inherited House With a Mortgage in Texas",
     date: "August 2026",
-    excerpt: "A mortgage doesn't disappear when someone passes away. Here's what happens to it, who's responsible, and what your options are as an heir in Texas.",
-    category: "Inherited Property"
+    excerpt: "The loan stays with the house. Here's who's responsible for it, and how to keep, sell, or refinance.",
+    category: "Inherited Homes"
   },
   {
     slug: "how-to-choose-a-real-estate-agent-for-an-estate-sale-in-texas",
-    title: "How to Choose a Real Estate Agent for an Estate Sale in Texas",
+    title: "How to Choose a Real Estate Agent for an Inherited or As-Is Home in Texas",
     date: "August 2026",
-    excerpt: "Not every agent is equipped to handle the complexity of an estate sale. Here's what separates the right fit from the wrong one and what to ask before you sign anything.",
+    excerpt: "A dated, inherited, or as-is home needs a different kind of agent. What to look for, what to ask, and the red flags to watch for before you sign.",
     category: "Selling"
   },
   {
     slug: "how-to-sell-an-inherited-house-without-going-to-court-in-texas",
     title: "How to Sell an Inherited House Without Going to Court in Texas",
     date: "August 2026",
-    excerpt: "Most families assume they have to wait for probate court to finish before selling an inherited home. In Texas, that's often not the case. Here's how it works.",
-    category: "Inherited Property"
+    excerpt: "Some inherited Texas homes can be sold with no court process at all. Here's how to tell if yours is one, and how to compare a listing with a cash offer.",
+    category: "Inherited Homes"
   },
   {
     slug: "how-to-handle-an-estate-sale-in-texas",
     title: "How to Handle an Estate Sale in Texas",
     date: "July 2026",
-    excerpt: "Clearing out a loved one's home is one of the harder parts of settling an estate. Here's how estate sales work, what your options are, and how to make the process as smooth as possible.",
-    category: "Inherited Property"
+    excerpt: "A full house doesn't have to hold up a sale. Here's how estate sales work, what the alternatives are, and when to skip it.",
+    category: "Inherited Homes"
   },
   {
     slug: "what-to-do-if-you-inherit-a-house-with-a-reverse-mortgage-in-texas",
     title: "What to Do If You Inherit a House With a Reverse Mortgage in Texas",
     date: "July 2026",
     excerpt: "Inheriting a home with a reverse mortgage comes with a tight timeline and decisions that need to be made quickly. Here's what you need to know and what your options are.",
-    category: "Inherited Property"
+    category: "Inherited Homes"
   },
   {
-    slug: "how-to-set-up-a-trust-to-avoid-probate-in-texas",
-    title: "How to Set Up a Trust to Avoid Probate in Texas",
+    slug: "should-you-put-your-texas-home-in-a-trust-before-you-sell",
+    title: "Should You Put Your Texas Home in a Trust? What to Know Before You Sell",
     date: "July 2026",
-    excerpt: "A living trust is one of the most effective ways to pass property to your family without going through probate. Here's how it works in Texas and what to consider.",
-    category: "Estate Planning"
+    excerpt: "How a living trust affects a Texas home, what changes when you sell a house held in trust, and simpler alternatives to ask an attorney about.",
+    category: "Homeownership"
   },
   {
-    slug: "texas-probate-timeline-what-families-need-to-know",
-    title: "The Texas Probate Timeline: What Families Need to Know",
+    slug: "how-long-it-takes-to-sell-an-inherited-house-in-texas",
+    title: "How Long Does It Take to Sell an Inherited House in Texas?",
     date: "July 2026",
-    excerpt: "How long does probate take in Texas? Here's a realistic breakdown of the timeline, what drives each stage, and what can speed things up or slow them down.",
-    category: "Probate Basics"
+    excerpt: "A realistic timeline for selling an inherited house in Texas, from sorting out ownership to closing, plus what speeds it up and what slows it down.",
+    category: "Inherited Homes"
   },
   {
-    slug: "questions-to-ask-when-interviewing-a-probate-attorney-in-texas",
-    title: "Questions to Ask When Interviewing a Probate Attorney in Texas",
+    slug: "questions-to-ask-an-attorney-before-selling-an-inherited-house-in-texas",
+    title: "Questions to Ask an Attorney Before Selling an Inherited House in Texas",
     date: "July 2026",
-    excerpt: "Not all probate attorneys are the same. Here are the questions worth asking before you hire anyone to handle your estate in Texas.",
-    category: "Probate Basics"
+    excerpt: "The right questions save weeks. What to ask an attorney about authority, title, timing, and fees before you sell an inherited house in Texas.",
+    category: "Inherited Homes"
   },
   {
-    slug: "how-probate-works-when-there-is-no-will-in-texas",
-    title: "How Probate Works When There's No Will in Texas",
+    slug: "selling-a-family-home-when-there-is-no-will-in-texas",
+    title: "Selling a Family Home in Texas When There's No Will",
     date: "July 2026",
-    excerpt: "Dying without a will is more common than most people realize. Here's what it means for the estate, who ends up in charge, and what happens to the property.",
-    category: "Probate Basics"
+    excerpt: "No will doesn't mean you can't sell. Here's how ownership gets established in Texas, how a sale works with several owners, and what to do first.",
+    category: "Inherited Homes"
   },
   {
     slug: "what-happens-to-a-house-when-someone-dies-in-texas",
     title: "What Happens to a House When Someone Dies in Texas?",
     date: "June 2026",
-    excerpt: "If someone close to you has passed away and left behind a home, here's what actually happens to it and what your family can do next.",
-    category: "Probate Basics"
+    excerpt: "How ownership of a Texas house passes to family, what happens to the mortgage and bills, and the options for keeping, renting, or selling it.",
+    category: "Inherited Homes"
   },
   {
-    slug: "can-you-sell-a-house-while-in-probate-in-texas",
-    title: "Can You Sell a House While It's in Probate in Texas?",
+    slug: "can-you-sell-an-inherited-house-before-the-estate-is-settled-in-texas",
+    title: "Can You Sell an Inherited House Before the Estate Is Settled in Texas?",
     date: "June 2026",
-    excerpt: "Short answer: often yes. But how it works depends on where the estate is in the process and how the will is set up. Here's a plain-English breakdown.",
-    category: "Probate Basics"
-  },
+    excerpt: "Often, yes. Here's who has to sign, how the sale works step by step, and how to choose between listing, a cash sale, and other terms.",
+    category: "Inherited Homes"
+  }
 ];
 ---
 
-<Layout title="Blog" description="Plain-English articles on probate, inherited property, and the North DFW real estate market from the team at Whitecap Estates.">
+<Layout title="Blog" description="Plain-English guides to selling a Texas home: listing, cash offers, creative terms, inherited homes, rentals, and more.">
 
   <section class="page-hero navy-bg">
     <div class="container">
       <span class="section-label" style="color: var(--accent-light);">Resources</span>
       <h1>The Whitecap Blog</h1>
-      <p style="color: rgba(255,255,255,0.8); max-width: 520px; margin-top: 12px;">Plain-English articles on probate, inherited property, and the North DFW real estate market.</p>
+      <p style="color: rgba(255,255,255,0.8); max-width: 520px; margin-top: 12px;">Plain-English guides to selling a home: listing, cash offers, creative terms, inherited homes, and more.</p>
     </div>
   </section>
 
@@ -183,10 +196,10 @@ const posts = [
           </div>
         </div>
         <div class="sidebar-card">
-          <h4>Free Guides</h4>
-          <a href="/probate-resources/how-probate-works-in-texas" class="sidebar-link">How Probate Works in Texas &rarr;</a>
-          <a href="/probate-resources/what-to-do-with-inherited-property" class="sidebar-link">Inherited Property Guide &rarr;</a>
-          <a href="/probate-resources/faq" class="sidebar-link">Probate FAQ &rarr;</a>
+          <h4>Start Here</h4>
+          <a href="/blog/cash-offer-vs-listing-your-home-in-dfw-how-to-decide" class="sidebar-link">Cash Offer vs. Listing &rarr;</a>
+          <a href="/blog/selling-a-house-in-dfw-common-questions-answered" class="sidebar-link">Common Seller Questions &rarr;</a>
+          <a href="/recent-deals" class="sidebar-link">Our Recent Deals &rarr;</a>
         </div>
       </aside>
     </div>
